@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raise: var(--raise);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-acc: var(--acc);
+  --color-acc-ink: var(--acc-ink);
+  --color-beam: var(--acc);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+:root {
+  --bg: #f7f7f9; --panel: #ffffff; --raise: #eff0f4; --line: #e2e4ea;
+  --ink: #12131a; --mut: #626675;
+  --ok: #1a7f4b; --warn: #a15c00; --bad: #c2362b;
+  --acc: #4f46e5; --acc-ink: #ffffff; --r: 12px; --ctl: 44px;
+}
+.dark {
+  --bg: #0b0c10; --panel: #13141a; --raise: #1b1d25; --line: #262934;
+  --ink: #eef0f6; --mut: #8c91a3;
+  --ok: #5fd39a; --warn: #f2c14e; --bad: #ff7b6e;
+}
+.font-display { font-weight: 700; letter-spacing: -0.03em; }
+
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+* { min-width: 0; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+::selection { background: color-mix(in oklab, var(--acc) 35%, transparent); }
+
+.beam-bg {
+  background:
+    radial-gradient(60% 50% at 15% 0%, color-mix(in oklab, var(--acc) 22%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 100% 0%, color-mix(in oklab, var(--acc) 12%, transparent), transparent 70%);
+}
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.dots { background-image: radial-gradient(color-mix(in oklab, var(--mut) 30%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pulse-dot { 50% { opacity: .35; } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.anim-rise { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+.pulse-dot { animation: pulse-dot 1.2s infinite; }
+.skeleton { background: linear-gradient(90deg, var(--raise) 0%, var(--line) 50%, var(--raise) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
