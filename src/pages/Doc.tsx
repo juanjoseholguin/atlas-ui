@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { Copy, Check, X, ArrowRight } from 'lucide-react'
+import { copy } from '../lib/copy'
 import { act, useAppDispatch } from '../store'
 import { COMPONENTS } from './registry'
 import { Button, Card, Empty, Segmented } from '../components/ui'
@@ -29,7 +30,7 @@ export default function Doc() {
         </div>
         <div className="relative border-t border-line bg-raise/60 p-5">
           <pre className="overflow-x-auto font-mono text-[13.5px] leading-relaxed"><code>{code}</code></pre>
-          <Button size="sm" variant="secondary" className="absolute right-4 top-4" icon={<Copy size={14} />} onClick={() => { navigator.clipboard?.writeText(code); d(act.toast('Code copied')) }}>Copy</Button>
+          <Button size="sm" variant="secondary" className="absolute right-4 top-4" icon={<Copy size={14} />} onClick={() => { copy(code).then(ok => d(ok ? act.toast('Code copied') : act.toast('Your browser blocked the copy', 'bad'))) }}>Copy</Button>
         </div>
       </Card>
       <div className="mt-8 grid gap-4 md:grid-cols-2">

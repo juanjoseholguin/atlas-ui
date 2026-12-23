@@ -1,4 +1,5 @@
 import { Copy, RotateCcw } from 'lucide-react'
+import { copy } from '../lib/copy'
 import { act, useAppDispatch, useAppSelector } from '../store'
 import { accent, contrast, grade, hsl } from '../lib/color'
 import { Badge, Button, Card, Input, Segmented, Slider, Tabs, Toggle } from '../components/ui'
@@ -32,7 +33,7 @@ export default function Theme() {
             <div className="mt-4"><Toggle label="Two-factor authentication" desc="Recommended for admins" checked={on} onChange={setOn} /></div>
             <div className="mt-5 flex flex-wrap gap-2"><Button>Save changes</Button><Button variant="secondary">Cancel</Button><Badge tone="acc">Pro</Badge></div>
           </Card>
-          <Card title="Export" action={<Button size="sm" variant="secondary" icon={<Copy size={14} />} onClick={() => { navigator.clipboard?.writeText(css); d(act.toast('CSS variables copied')) }}>Copy CSS</Button>}>
+          <Card title="Export" action={<Button size="sm" variant="secondary" icon={<Copy size={14} />} onClick={() => { copy(css).then(ok => d(ok ? act.toast('CSS variables copied') : act.toast('Your browser blocked the copy', 'bad'))) }}>Copy CSS</Button>}>
             <pre className="overflow-x-auto rounded-[var(--r)] bg-raise p-4 font-mono text-[13.5px] leading-relaxed"><code>{css}</code></pre>
           </Card>
         </div>
