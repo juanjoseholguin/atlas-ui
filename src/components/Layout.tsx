@@ -50,7 +50,7 @@ export function Layout({ children }: { children?: ReactNode }) {
         <span className="rounded-full border border-line px-2 py-0.5 text-xs text-mut">v1.0</span>
         <div className="ml-auto flex items-center gap-1">
           <NavLink to="/theme" className="hidden rounded-[var(--r)] px-3 py-2 text-sm text-mut hover:text-ink sm:block">Theme builder</NavLink>
-          <a href="https://github.com/" className="hidden rounded-[var(--r)] px-3 py-2 text-sm text-mut hover:text-ink sm:block">GitHub</a>
+          <a href="https://github.com/juanjoseholguin/atlas-ui" target="_blank" rel="noreferrer" className="hidden rounded-[var(--r)] px-3 py-2 text-sm text-mut hover:text-ink sm:block">GitHub</a>
           <IconButton label={dark ? 'Light mode' : 'Dark mode'} onClick={() => d(act.toggleTheme())}>{dark ? <Sun size={18} /> : <Moon size={18} />}</IconButton>
         </div>
       </header>
